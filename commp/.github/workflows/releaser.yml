@@ -1,0 +1,17 @@
+name: Releaser
+
+on:
+  push:
+    paths: [ 'version.json' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  releaser:
+    uses: filecoin-project/unified-github-workflows/.github/workflows/releaser.yml@dff72e41b8c99c41dc5872fa498555ccfd56f405 # v1.0.46
